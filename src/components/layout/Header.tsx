@@ -171,7 +171,7 @@ export function Header() {
     <>
       <header
         aria-hidden={isOpen}
-        className="fixed left-1/2 top-4 z-50 max-w-sm sm:max-w-2xl w-[calc(100%-2rem)] -translate-x-1/2 bg-black text-white outline outline-dashed outline-white/20"
+        className="fixed left-1/2 top-4 z-50 max-w-sm sm:max-w-2xl w-[calc(100%-2rem)] -translate-x-1/2 bg-black text-white"
       >
         <div className="flex items-center justify-between px-4 py-4 sm:px-6 sm:py-4">
           <a
