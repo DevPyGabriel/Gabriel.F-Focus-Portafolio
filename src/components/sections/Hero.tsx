@@ -105,7 +105,7 @@ export function Hero() {
           <ButtonLink
             translateOnHover
             href={`mailto:${profile.email}`}
-            className="w-fit font-extralight"
+            className="w-fit font-light"
           >
             Contáctame
           </ButtonLink>
