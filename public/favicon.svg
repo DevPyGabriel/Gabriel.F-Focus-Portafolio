@@ -1,0 +1,22 @@
+<svg width="30" height="25" viewBox="0 0 30 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M29 1H28V23.9998H29V1Z" fill="#EC5A30"/>
+<path d="M28 23.0415L19 23.0417V24L28 23.9998V23.0415Z" fill="#EC5A30"/>
+<path d="M28 1L19 1.00022V1.95855L28 1.95832V1Z" fill="#EC5A30"/>
+<mask id="stroke0_1173_1447" maskUnits="userSpaceOnUse" x="18" y="0" width="12" height="25" fill="black">
+<rect fill="white" x="18" width="12" height="25"/>
+<path d="M29 1H28V23.9998H29V1Z"/>
+<path d="M28 23.0415L19 23.0417V24L28 23.9998V23.0415Z"/>
+<path d="M28 1L19 1.00022V1.95855L28 1.95832V1Z"/>
+</mask>
+<path d="M28 1L19 1.00022V1.95855L28 1.95832V1H29V23.9998H28M28 1V23.9998M28 23.9998L19 24V23.0417L28 23.0415V23.9998Z" stroke-width="2" stroke="#EC5A30" mask="url(#stroke0_1173_1447)"/>
+<path d="M1 1H2.00001V23.9998H1V1Z" fill="#EC5A30"/>
+<path d="M2.00001 23.0415L11 23.0417V24L2.00001 23.9998V23.0415Z" fill="#EC5A30"/>
+<path d="M2.00001 1L11 1.00022V1.95855L2.00001 1.95832V1Z" fill="#EC5A30"/>
+<mask id="stroke1_1173_1447" maskUnits="userSpaceOnUse" x="0" y="0" width="12" height="25" fill="black">
+<rect fill="white" width="12" height="25"/>
+<path d="M1 1H2.00001V23.9998H1V1Z"/>
+<path d="M2.00001 23.0415L11 23.0417V24L2.00001 23.9998V23.0415Z"/>
+<path d="M2.00001 1L11 1.00022V1.95855L2.00001 1.95832V1Z"/>
+</mask>
+<path d="M2.00001 1L11 1.00022V1.95855L2.00001 1.95832V1H1V23.9998H2.00001M2.00001 1V23.9998M2.00001 23.9998L11 24V23.0417L2.00001 23.0415V23.9998Z" stroke-width="2" stroke="#EC5A30" mask="url(#stroke1_1173_1447)"/>
+</svg>

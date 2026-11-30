@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@fontsource-variable/stack-sans-headline/index.css";
+@import "@fontsource-variable/stack-sans-notch/index.css";
+
+@theme {
+  /* Headline: cuerpo / Notch: display, tal como en los frames de Figma */
+  --font-sans: "Stack Sans Headline Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Stack Sans Notch Variable", "Stack Sans Headline Variable", sans-serif;
+
+  --color-focus: #ec5a30;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-400: #a1a1a1;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+
+  /* Breakpoints */
+  --breakpoint-xs: 480px;
+
+  /* Escala fluida: 380px (mobile) → 1920px (desktop) */
+  --text-hero: clamp(2rem, 6.25vw, 6rem);
+  --text-section: clamp(2rem, 4vw, 4rem);
+  --text-service: clamp(1.5rem, 3.5vw, 2.25rem);
+  --text-card-title: clamp(1.625rem, 2.083vw, 2.5rem);
+  --text-faq: clamp(1.375rem, 1.667vw, 2rem);
+  --text-label: clamp(1rem, 2.25vw, 1.5rem);
+  --text-footer: clamp(5rem, 13.542vw, 16.25rem);
+
+  --tracking-hero: clamp(-2.4px, -0.125vw, -0.9px);
+  --tracking-section: clamp(-1.6px, -0.083vw, -0.8px);
+  --tracking-label: clamp(-0.6px, -0.031vw, -0.35px);
+
+  /* 20px en móvil → 164px en el frame desktop de 1920 */
+  --spacing-gutter: clamp(1.25rem, calc(9.35vw - 0.97rem), 10.25rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-black font-sans text-white antialiased;
+  }
+
+  * {
+    scrollbar-color: var(--color-neutral-700) #000;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-neutral-700);
+    border: 2px solid #000;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: #000;
+  }
+
+  ::selection {
+    @apply bg-focus text-black;
+  }
+}
+
+@utility focus-container {
+  @apply mx-auto w-full max-w-[1920px];
+  padding-inline: var(--spacing-gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.svg-hero {
+  width: clamp(1.5rem, 5vw, 4rem);
+  height: clamp(1.5rem, 5vw, 4rem);
+}
+
+.heading-line {
+  will-change: transform;
+}
+
+.heading-line-mask {
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}

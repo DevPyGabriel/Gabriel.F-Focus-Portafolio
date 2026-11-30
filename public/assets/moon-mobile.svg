@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="moon" clip-path="url(#clip0_0_24)">
+<g id="Vector">
+<path d="M11.9998 24C15.1824 24 18.2346 22.7357 20.4851 20.4853C22.7355 18.2348 23.9998 15.1826 23.9998 12C23.9998 8.81738 22.7355 5.76513 20.4851 3.51469C18.2346 1.26425 15.1824 -3.33992e-05 11.9998 -3.40189e-05L11.9998 12L11.9998 24Z" fill="black"/>
+<path d="M-0.000201861 24C3.1824 24 6.23464 22.7357 8.48508 20.4853C10.7355 18.2348 11.9998 15.1826 11.9998 12C11.9998 8.81738 10.7355 5.76512 8.48508 3.51468C6.23464 1.26424 3.1824 -4.38899e-05 -0.000199 -4.45096e-05L-0.000201861 24Z" fill="black"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_24">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
