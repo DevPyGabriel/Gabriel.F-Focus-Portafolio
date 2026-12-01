@@ -17,7 +17,7 @@
   --breakpoint-xs: 480px;
 
   /* Escala fluida: 380px (mobile) → 1920px (desktop) */
-  --text-hero: clamp(2.25rem, 6.75vw, 6rem);
+  --text-hero: clamp(2.25rem, 8.75vw, 6rem);
   --text-section: clamp(2rem, 4vw, 4rem);
   --text-service: clamp(1.5rem, 3.5vw, 2.25rem);
   --text-card-title: clamp(1.625rem, 2.083vw, 2.5rem);
@@ -36,10 +36,24 @@
 @layer base {
   html {
     scroll-behavior: auto;
+    background: #000;
   }
 
   body {
     @apply bg-black font-sans text-white antialiased;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+    height: env(safe-area-inset-bottom, 0px);
+    background: #000;
+    pointer-events: none;
   }
 
   * {

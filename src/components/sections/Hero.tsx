@@ -56,13 +56,13 @@ export function Hero() {
 
   return (
     <section ref={root} id="top" className="w-full bg-focus sticky top-0 z-1">
-      <Container className="pb-4 sm:pb-6 lg:pb-8 pt-96 lg:pt-72 xl:pt-96">
+      <Container className="pb-4 sm:pb-6 lg:pb-8 pt-96 lg:pt-72 xl:pt-80">
         <h1 className="sr-only">
           Diseñar y darle vida a tu marca no es un capricho, es una necesidad.
         </h1>
 
         <div aria-hidden="true">
-          <div className="flex flex-col xl:hidden">
+          <div className="flex flex-col 2xl:hidden">
             <HeroLine innerClassName="flex items-center">
               <span className={lineClass}>Diseñar y darle vida</span>
             </HeroLine>
@@ -81,7 +81,7 @@ export function Hero() {
             </HeroLine>
           </div>
 
-          <div className="hidden flex-col gap-3 xl:flex">
+          <div className="hidden flex-col gap-3 2xl:flex">
             <HeroLine innerClassName="flex items-center gap-6">
               <span className={lineClass}>Diseñar y darle vida</span>
               <AssetIcon src="/assets/moon.svg" className="svg-hero" />
@@ -102,7 +102,7 @@ export function Hero() {
           data-hero-actions
           className="mt-4 md:mt-6 lg:mt-6"
         >
-          <p className="max-w-[42rem] text-base leading-[1.45] text-black/80 sm:text-lg">
+          <p className="max-w-[32rem] lg:max-w-[42rem] text-base leading-[1.45] text-black/80 sm:text-lg xl:text-xl">
             Como freelance, ofrezco diseño UI/UX, desarrollo y rediseño web, con
             mantenimiento post-lanzamiento.
           </p>
