@@ -56,7 +56,7 @@ export function Hero() {
 
   return (
     <section ref={root} id="top" className="w-full bg-focus sticky top-0 z-1">
-      <Container className="pb-4 sm:pb-6 lg:pb-8 pt-96 lg:pt-72 xl:pt-80">
+      <Container className="pb-4 sm:pb-6 lg:pb-8 pt-88 xl:pt-80">
         <h1 className="sr-only">
           Diseñar y darle vida a tu marca no es un capricho, es una necesidad.
         </h1>
@@ -102,7 +102,7 @@ export function Hero() {
           data-hero-actions
           className="mt-4 md:mt-6 lg:mt-6"
         >
-          <p className="max-w-[32rem] lg:max-w-[42rem] text-base leading-[1.45] text-black/80 sm:text-lg xl:text-xl">
+          <p className="max-w-lg lg:max-w-2xl text-base leading-[1.45] text-black/80 sm:text-lg xl:text-xl">
             Como freelance, ofrezco diseño UI/UX, desarrollo y rediseño web, con
             mantenimiento post-lanzamiento.
           </p>
