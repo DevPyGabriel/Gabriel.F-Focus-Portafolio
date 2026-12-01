@@ -38,6 +38,10 @@ export function Hero() {
         .toArray<HTMLElement>('[data-hero-reveal]')
         .filter((line) => line.getClientRects().length > 0)
 
+      const visibleIcons = visibleLines.flatMap((line) =>
+        gsap.utils.toArray<HTMLElement>('.svg-hero', line),
+      )
+
       gsap
         .timeline({ defaults: { ease: 'power4.out' } })
         .from(visibleLines, {
@@ -46,8 +50,26 @@ export function Hero() {
           stagger: 0.185,
         })
         .from(
-          '[data-hero-actions]',
-          { autoAlpha: 0, y: 20, duration: 0.6, ease: 'power3.out' },
+          visibleIcons,
+          {
+            autoAlpha: 0,
+            scale: 0.55,
+            rotate: -18,
+            duration: 0.9,
+            stagger: 0.1,
+            ease: 'power3.out',
+          },
+          '-=1.25',
+        )
+        .from(
+          '[data-hero-actions] > *',
+          {
+            autoAlpha: 0,
+            y: 20,
+            duration: 0.6,
+            stagger: 0.09,
+            ease: 'power3.out',
+          },
           '-=0.45',
         )
     },

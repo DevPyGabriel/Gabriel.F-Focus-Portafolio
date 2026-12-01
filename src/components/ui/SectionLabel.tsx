@@ -9,6 +9,7 @@ type SectionLabelProps = {
 export function SectionLabel({ index, label, className }: SectionLabelProps) {
   return (
     <div
+      data-reveal="fade"
       className={cn(
         'flex items-start justify-between font-display text-label font-light leading-[1.2] xl:leading-[1.05] tracking-label',
         className,

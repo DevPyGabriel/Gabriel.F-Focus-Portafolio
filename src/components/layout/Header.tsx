@@ -6,6 +6,7 @@ import { channels } from '@/data/channels'
 import { navLinks } from '@/data/navigation'
 import { profile } from '@/data/profile'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { navigateToSection } from '@/lib/scroll'
 
 const socialChannels = [...channels].reverse()
 const menuIconStyle: CSSProperties = {
@@ -43,12 +44,29 @@ function MaskedChannelIcon({ src }: { src: string }) {
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const lenis = useLenis()
+  const headerRef = useRef<HTMLElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const timelineRef = useRef<ReturnType<typeof gsap.timeline> | null>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const hasOpenedRef = useRef(false)
+  const pendingHrefRef = useRef<string | null>(null)
   const focusableTabIndex = isOpen ? 0 : -1
+
+  useGSAP(
+    () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+      gsap.from('[data-header-reveal]', {
+        autoAlpha: 0,
+        y: -14,
+        duration: 0.7,
+        delay: 0.15,
+        ease: 'power3.out',
+      })
+    },
+    { scope: headerRef },
+  )
 
   useGSAP(
     () => {
@@ -123,6 +141,18 @@ export function Header() {
     }
   }, [isOpen, lenis])
 
+  // El scroll se ejecuta después de que el menú se cierre y Lenis vuelva a
+  // arrancar; si se lanzara al hacer clic, `lenis.start()` cancelaría la animación.
+  useEffect(() => {
+    if (isOpen) return
+
+    const href = pendingHrefRef.current
+    if (!href) return
+
+    pendingHrefRef.current = null
+    navigateToSection(href, lenis)
+  }, [isOpen, lenis])
+
   useEffect(() => {
     if (!isOpen) {
       if (hasOpenedRef.current) triggerRef.current?.focus({ preventScroll: true })
@@ -149,27 +179,34 @@ export function Header() {
   }, [isOpen])
 
   const navigateTo = (href: string) => {
-    setIsOpen(false)
-
-    if (lenis) {
-      lenis.scrollTo(href, { duration: 1.1, force: true })
-    } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+    if (isOpen) {
+      pendingHrefRef.current = href
+      setIsOpen(false)
+      return
     }
 
-    if (window.location.hash !== href) window.history.replaceState(null, '', href)
+    navigateToSection(href, lenis)
   }
 
   return (
     <>
       <header
+        ref={headerRef}
         aria-hidden={isOpen}
         className="fixed left-1/2 top-0 z-50 w-[calc(100%-1rem)] max-w-64 -translate-x-1/2 pt-4"
       >
-        <div className="flex min-h-12 items-center justify-between px-5 bg-black text-focus rounded-full">
+        <div
+          data-header-reveal
+          className="flex min-h-12 items-center justify-between px-5 bg-black text-focus rounded-full"
+        >
           <a
             href="#top"
             tabIndex={isOpen ? -1 : 0}
+            onClick={(event) => {
+              event.preventDefault()
+              event.stopPropagation()
+              navigateTo('#top')
+            }}
             className="font-display text-xl font-semibold leading-none tracking-label focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
           >
             {profile.brand}
@@ -213,6 +250,7 @@ export function Header() {
             tabIndex={focusableTabIndex}
             onClick={(event) => {
               event.preventDefault()
+              event.stopPropagation()
               navigateTo('#top')
             }}
             className="font-display text-[clamp(1.5rem,1.875vw,2.25rem)] font-semibold leading-none tracking-label focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"

@@ -5,6 +5,7 @@ export function ChannelCard({ title, description, action, href }: Channel) {
   return (
     <a
       href={href}
+      data-reveal="scale"
       className="flex h-[208px] flex-col justify-between border border-neutral-600 p-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus xl:h-[252px] xl:p-8 hover:bg-white/10 transition-colors duration-200 group"
     >
       <h3 className="font-display text-card-title font-normal leading-[1.15] text-white xl:leading-[1.1]">

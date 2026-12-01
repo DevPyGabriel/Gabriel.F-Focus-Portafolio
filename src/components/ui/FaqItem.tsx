@@ -14,6 +14,7 @@ export function FaqItem({
   return (
     <details
       open={defaultOpen}
+      data-reveal="up"
       className="group flex flex-col border-t border-black/25 py-6 lg:gap-2 xl:gap-6 xl:pb-8 xl:pt-7"
     >
       <summary className="flex w-full cursor-pointer list-none items-start justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black [&::-webkit-details-marker]:hidden xl:gap-6">

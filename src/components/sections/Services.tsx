@@ -4,10 +4,10 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { ServiceRow } from '@/components/ui/ServiceRow'
 import { services } from '@/data/services'
-import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useSectionReveal } from '@/hooks/useSectionReveal'
 
 export function Services() {
-  const revealRef = useScrollReveal<HTMLDivElement>()
+  const revealRef = useSectionReveal<HTMLDivElement>()
 
   return (
     <Section id="servicios" className="bg-black relative z-3">

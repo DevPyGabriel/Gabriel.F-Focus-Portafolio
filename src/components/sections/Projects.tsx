@@ -7,11 +7,11 @@ import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { projects } from '@/data/projects'
-import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useSectionReveal } from '@/hooks/useSectionReveal'
 import type { Project } from '@/types'
 
 export function Projects() {
-  const revealRef = useScrollReveal<HTMLDivElement>()
+  const revealRef = useSectionReveal<HTMLDivElement>()
   const lenis = useLenis()
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)

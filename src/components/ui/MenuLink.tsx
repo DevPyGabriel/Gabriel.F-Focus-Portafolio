@@ -81,6 +81,7 @@ export function MenuLink({ item, tabIndex, onNavigate }: MenuLinkProps) {
       tabIndex={tabIndex}
       onClick={(event) => {
         event.preventDefault()
+        event.stopPropagation()
         onNavigate(item.href)
       }}
       onMouseEnter={() => animateLetters(true)}

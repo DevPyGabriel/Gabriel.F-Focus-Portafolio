@@ -3,7 +3,10 @@ import type { Service } from '@/types'
 
 export function ServiceRow({ index, title, benefit, description, href }: Service) {
   return (
-    <div className="flex flex-col gap-4 border-t border-white/20 py-6 xl:flex-row xl:items-start xl:justify-between">
+    <div
+      data-reveal="up"
+      className="flex flex-col gap-4 border-t border-white/20 py-6 xl:flex-row xl:items-start xl:justify-between"
+    >
       <p className="text-[14px] leading-[1.2] tracking-label text-white xl:text-[24px] xl:leading-[1.05]">
         {index}
       </p>

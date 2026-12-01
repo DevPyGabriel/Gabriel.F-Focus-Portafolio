@@ -14,6 +14,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
   return (
     <button
       type="button"
+      data-reveal="scale"
       aria-label={`Ver detalles de ${title}`}
       aria-haspopup="dialog"
       onClick={(event) => onOpen(project, event.currentTarget)}

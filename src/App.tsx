@@ -31,6 +31,40 @@ function LenisGsapBridge() {
     }
   }, [lenis])
 
+  // Respeta los enlaces profundos (#faq, #contacto) cuando la página ya cargó.
+  useEffect(() => {
+    if (!lenis) return
+
+    const hash = window.location.hash
+    if (!hash || hash === '#top') return
+
+    const frame = requestAnimationFrame(() => {
+      lenis.scrollTo(hash, { immediate: true, force: true })
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [lenis])
+
+  // Recalcula posiciones cuando cambian las fuentes o terminan de cargar los
+  // assets, para que ningún elemento quede oculto por un trigger desfasado.
+  useEffect(() => {
+    let cancelled = false
+
+    const refresh = () => {
+      if (!cancelled) ScrollTrigger.refresh()
+    }
+
+    document.fonts.ready.then(refresh).catch(() => {})
+
+    if (document.readyState === 'complete') refresh()
+    else window.addEventListener('load', refresh, { once: true })
+
+    return () => {
+      cancelled = true
+      window.removeEventListener('load', refresh)
+    }
+  }, [])
+
   return null
 }
 

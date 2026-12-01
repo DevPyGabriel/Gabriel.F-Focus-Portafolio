@@ -4,10 +4,10 @@ import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { faqItems } from '@/data/faq'
-import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useSectionReveal } from '@/hooks/useSectionReveal'
 
 export function Faq() {
-  const revealRef = useScrollReveal<HTMLDivElement>()
+  const revealRef = useSectionReveal<HTMLDivElement>()
 
   return (
     <Section id="faq" className="bg-focus text-black relative z-4">
@@ -22,7 +22,10 @@ export function Faq() {
           <div className="mt-7 flex flex-col gap-7 xl:mt-14 xl:flex-row xl:gap-[9.5%]">
             <div className="xl:w-[35%] xl:shrink-0">
               <SectionHeading>Resolvamos tus dudas.</SectionHeading>
-              <p className="mt-3 text-[16px] leading-[1.45] opacity-80 xl:mt-6 xl:text-[22px]">
+              <p
+                data-reveal="up"
+                className="mt-3 text-[16px] leading-[1.45] opacity-80 xl:mt-6 xl:text-[22px]"
+              >
                 Desarrollo web y UI/UX freelance,
                 <br />
                 sin fronteras.

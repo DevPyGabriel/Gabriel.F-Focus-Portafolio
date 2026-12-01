@@ -6,10 +6,10 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { channels } from '@/data/channels'
 import { profile } from '@/data/profile'
-import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useSectionReveal } from '@/hooks/useSectionReveal'
 
 export function Contact() {
-  const revealRef = useScrollReveal<HTMLDivElement>()
+  const revealRef = useSectionReveal<HTMLDivElement>()
 
   return (
     <Section id="contacto" className="bg-black relative z-5">
@@ -30,18 +30,23 @@ export function Contact() {
             </SectionHeading>
 
             <div className="flex flex-col gap-5 xl:w-[29%] xl:shrink-0">
-              <p className="text-[16px] leading-[1.5] text-neutral-200 xl:text-[24px] xl:leading-[1.4] font-light">
+              <p
+                data-reveal="up"
+                className="text-[16px] leading-[1.5] text-neutral-200 xl:text-[24px] xl:leading-[1.4] font-light"
+              >
                 ¿Tienes una idea o quieres mejorar tu web? Cuéntame qué necesitas y
                 demos el primer paso.
               </p>
-              <ButtonLink
-                translateOnHover
-                href={`mailto:${profile.email}`}
-                variant="accent"
-                className="w-full xl:w-auto font-medium"
-              >
-                Hablemos de tu proyecto
-              </ButtonLink>
+              <div data-reveal="up">
+                <ButtonLink
+                  translateOnHover
+                  href={`mailto:${profile.email}`}
+                  variant="accent"
+                  className="w-full xl:w-auto font-medium"
+                >
+                  Hablemos de tu proyecto
+                </ButtonLink>
+              </div>
             </div>
           </div>
 

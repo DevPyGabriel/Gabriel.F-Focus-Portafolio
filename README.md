@@ -42,7 +42,7 @@ src/
 │   ├── sections/        # Hero, Projects, Services, Faq, Contact
 │   └── ui/              # Componentes reutilizables, MenuLink y ProjectModal
 ├── data/                # Contenido editable
-├── hooks/               # useScrollReveal, useHeadingReveal
+├── hooks/               # useSectionReveal, useHeadingReveal
 ├── lib/                 # gsap.ts, cn.ts
 └── types/               # Tipos compartidos
 ```
@@ -74,10 +74,12 @@ Las imágenes de proyecto usan `aspect-[16/10]`. Exporta las capturas a `1600×1
 
 - `src/lib/gsap.ts` registra una sola vez `ScrollTrigger`, `SplitText` y `useGSAP`.
 - `useHeadingReveal()` recorta cada línea del heading y la revela de abajo hacia arriba; recalcula líneas al cambiar el viewport o cargar fuentes.
-- `Hero.tsx` usa una sola timeline para las líneas visibles y las acciones.
-- `useScrollReveal()` anima bloques completos al entrar en viewport.
-- Lenis se sincroniza con `gsap.ticker` y `ScrollTrigger` en `src/App.tsx`.
-- Se respeta `prefers-reduced-motion`.
+- `useSectionReveal()` revela cada elemento marcado con `data-reveal` al entrar en viewport. `ScrollTrigger.batch` agrupa los que aparecen juntos y los escala con un stagger corto.
+- Variantes de entrada: `data-reveal="fade"` (etiquetas y textos de apoyo), `data-reveal="up"` (por defecto, filas y párrafos) y `data-reveal="scale"` (tarjetas y canales).
+- Cada sección monta un `useSectionReveal()` en su contenedor; las tarjetas, filas y elementos de FAQ se marcan en sus propios componentes, así cualquier contenido nuevo se anima sin tocar el hook.
+- `Hero.tsx` usa una sola timeline para las líneas visibles, los iconos y las acciones. El header entra con un desplazamiento corto al cargar.
+- Lenis se sincroniza con `gsap.ticker` y `ScrollTrigger` en `src/App.tsx`; los triggers se recalculan al cargar fuentes y assets.
+- Solo se animan `opacity` y `transform` (sin cambios de layout). Se respeta `prefers-reduced-motion` y el contenido queda visible sin animación.
 
 ## Despliegue en Vercel
 

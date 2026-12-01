@@ -15,9 +15,9 @@ type HeadingRevealOptions = {
  * `autoSplit` recalcula las líneas al cambiar el ancho o cargar fuentes.
  */
 export function useHeadingReveal<T extends HTMLElement = HTMLHeadingElement>({
-  start = 'top 90%',
-  duration = 0.95,
-  stagger = 0.085,
+  start = 'top 88%',
+  duration = 0.85,
+  stagger = 0.07,
   delay = 0,
   immediate = false,
 }: HeadingRevealOptions = {}) {
