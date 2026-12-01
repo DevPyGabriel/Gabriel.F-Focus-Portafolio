@@ -19,22 +19,6 @@ const menuIconStyle: CSSProperties = {
   maskPosition: 'center',
 }
 
-function MenuButtonLabel({ label }: { label: string }) {
-  return (
-    <span className="relative hidden overflow-hidden font-display text-base font-medium tracking-label sm:inline-block leading-none">
-      <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full group-focus-visible:-translate-y-full">
-        {label}
-      </span>
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0"
-      >
-        {label}
-      </span>
-    </span>
-  )
-}
-
 function MaskedChannelIcon({ src }: { src: string }) {
   const maskStyle: CSSProperties = {
     WebkitMaskImage: `url("${src}")`,
@@ -182,7 +166,7 @@ export function Header() {
         aria-hidden={isOpen}
         className="fixed left-1/2 top-0 z-50 w-[calc(100%-1rem)] max-w-64 -translate-x-1/2 rounded-b-xl bg-black text-focus"
       >
-        <div className="flex min-h-14 items-center justify-between px-3 sm:px-5">
+        <div className="flex min-h-12 items-center justify-between px-3 sm:px-5">
           <a
             href="#top"
             tabIndex={isOpen ? -1 : 0}
@@ -201,7 +185,6 @@ export function Header() {
             onClick={() => setIsOpen(true)}
             className="group flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-focus transition-colors duration-300 hover:bg-focus/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            <MenuButtonLabel label="MENU" />
             <span
               aria-hidden="true"
               className="size-5 shrink-0 bg-current transition-transform duration-300 group-hover:scale-105"
@@ -245,7 +228,6 @@ export function Header() {
             onClick={() => setIsOpen(false)}
             className="group flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
           >
-            <MenuButtonLabel label="CERRAR" />
             <X
               aria-hidden="true"
               className="size-6 transition-transform duration-300 group-hover:rotate-90"

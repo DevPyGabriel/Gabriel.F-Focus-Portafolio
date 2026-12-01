@@ -17,7 +17,7 @@
   --breakpoint-xs: 480px;
 
   /* Escala fluida: 380px (mobile) → 1920px (desktop) */
-  --text-hero: clamp(2rem, 6.25vw, 6rem);
+  --text-hero: clamp(2.25rem, 6.75vw, 6rem);
   --text-section: clamp(2rem, 4vw, 4rem);
   --text-service: clamp(1.5rem, 3.5vw, 2.25rem);
   --text-card-title: clamp(1.625rem, 2.083vw, 2.5rem);

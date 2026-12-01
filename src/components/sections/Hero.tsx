@@ -43,7 +43,7 @@ export function Hero() {
         .from(visibleLines, {
           yPercent: 110,
           duration: 0.9,
-          stagger: 0.085,
+          stagger: 0.185,
         })
         .from(
           '[data-hero-actions]',
@@ -56,7 +56,7 @@ export function Hero() {
 
   return (
     <section ref={root} id="top" className="w-full bg-focus sticky top-0 z-1">
-      <Container className="pb-4 sm:pb-6 lg:pb-8 pt-84 sm:pt-88 lg:pt-90 xl:pt-96 2xl:pt-110">
+      <Container className="pb-4 sm:pb-6 lg:pb-8 pt-96 lg:pt-72 xl:pt-96">
         <h1 className="sr-only">
           Diseñar y darle vida a tu marca no es un capricho, es una necesidad.
         </h1>
@@ -100,25 +100,31 @@ export function Hero() {
 
         <div
           data-hero-actions
-          className="mt-4 md:mt-6 lg:mt-8 flex w-full flex-wrap gap-2 md:gap-3"
+          className="mt-4 md:mt-6 lg:mt-6"
         >
-          <ButtonLink
-            translateOnHover
-            href={`mailto:${profile.email}`}
-            className="w-fit font-light text-focus"
-          >
-            Contáctame
-          </ButtonLink>
-          <ButtonLink
-            translateOnHover
-            href={profile.cv}
-            variant="outline-dashed"
-            target="_blank"
-            rel="noreferrer"
-            className="w-fit"
-          >
-            Descargar CV
-          </ButtonLink>
+          <p className="max-w-[42rem] text-base leading-[1.45] text-black/80 sm:text-lg">
+            Como freelance, ofrezco diseño UI/UX, desarrollo y rediseño web, con
+            mantenimiento post-lanzamiento.
+          </p>
+          <div className="mt-4 flex w-full flex-wrap gap-2 md:mt-4 md:gap-3">
+            <ButtonLink
+              translateOnHover
+              href={`mailto:${profile.email}`}
+              className="w-fit font-light text-focus"
+            >
+              Contáctame
+            </ButtonLink>
+            <ButtonLink
+              translateOnHover
+              href={profile.cv}
+              variant="outline-dashed"
+              target="_blank"
+              rel="noreferrer"
+              className="w-fit"
+            >
+              Descargar CV
+            </ButtonLink>
+          </div>
         </div>
       </Container>
     </section>

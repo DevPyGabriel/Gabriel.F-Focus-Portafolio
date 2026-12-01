@@ -47,7 +47,7 @@ export function Projects() {
 
   return (
     <Section id="proyectos" className="bg-black z-2 relative">
-      <Container className="py-12 xl:py-24">
+      <Container className="pb-12 xl:pb-24 pt-16 xl:pt-32">
         <div ref={revealRef}>
           <SectionLabel
             index="(01)"
