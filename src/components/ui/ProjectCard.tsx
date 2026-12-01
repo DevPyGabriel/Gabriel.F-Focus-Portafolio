@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { Tag } from '@/components/ui/Tag'
 import type { Project } from '@/types'
 
 type ProjectCardProps = {
@@ -47,16 +48,16 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-2 xl:mt-[10px]">
-        <span className="border border-dashed border-white/50 p-[5px] font-light text-[14px] leading-[1.2] text-white/75 xl:p-1 xl:text-white/50">
+        <Tag>
           {title}
-        </span>
+        </Tag>
         <div className="flex items-start gap-[6px] xl:gap-[10px]">
-          <span className="border border-dashed border-white/50 p-[5px] font-light text-[14px] leading-[1.2] text-white/75 xl:p-1 xl:text-white/50">
+          <Tag>
             {category}
-          </span>
-          <span className="border border-dashed border-white/50 p-[5px] font-light text-[14px] leading-[1.2] text-white/75 xl:p-1 xl:text-white/50">
+          </Tag>
+          <Tag>
             {year}
-          </span>
+          </Tag>
         </div>
       </div>
     </button>
