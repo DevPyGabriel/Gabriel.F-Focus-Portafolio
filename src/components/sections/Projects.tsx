@@ -47,7 +47,7 @@ export function Projects() {
 
   return (
     <Section id="proyectos" className="bg-black z-2 relative">
-      <Container className="pb-14 pt-12 xl:pb-0 xl:pt-24">
+      <Container className="py-12 xl:py-24">
         <div ref={revealRef}>
           <SectionLabel
             index="(01)"
@@ -58,7 +58,7 @@ export function Projects() {
           <SectionHeading align="right" className="mt-7 w-full xl:mt-14">
             <span className="ml-auto block w-full sm:max-w-[85%] md:max-w-[70%] xl:max-w-[70%]">
               Nuestro trabajo busca la{' '}
-              <span className="text-focus">mejor solucion</span> a tus problemas
+              <span className="text-focus">mejor solución</span> a tus problemas
             </span>
           </SectionHeading>
 

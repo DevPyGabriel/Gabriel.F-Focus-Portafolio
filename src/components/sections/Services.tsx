@@ -11,7 +11,7 @@ export function Services() {
 
   return (
     <Section id="servicios" className="bg-black relative z-3">
-      <Container className="pb-14 pt-16 xl:pb-24 xl:pt-24">
+      <Container className="py-12 xl:py-24">
         <div ref={revealRef}>
           <SectionLabel
             index="(02)"
@@ -20,7 +20,7 @@ export function Services() {
           />
 
           <SectionHeading className="mt-7 xl:mt-14">
-            <span className='mr-auto block w-full sm:max-w-[75%] md:max-w-[60%] xl:max-w-[55%]'>
+            <span className="mr-auto block w-full sm:max-w-[75%] md:max-w-[60%] xl:max-w-[55%]">
               Brindar un buen servicio es{' '}
               <span className="text-focus">nuestra prioridad</span>
             </span>

@@ -15,9 +15,13 @@ export function Contact() {
     <Section id="contacto" className="bg-black relative z-5">
       <Container className="py-12 xl:py-24">
         <div ref={revealRef}>
-          <SectionLabel index="(04)" label="Contacto" className="text-neutral-400" />
+          <SectionLabel
+            index="(04)"
+            label="Contacto"
+            className="text-white/70 xl:text-white/50"
+          />
 
-          <div className="mt-5 flex flex-col gap-5 xl:mt-14 xl:flex-row xl:gap-[6%]">
+          <div className="mt-7 flex flex-col gap-5 xl:mt-14 xl:flex-row xl:gap-[6%]">
             <SectionHeading className="xl:w-[65%]">
               <span className='mr-auto block w-full sm:max-w-[90%] md:max-w-[70%] xl:max-w-full'>
                 Tu próximo proyecto empieza con{' '}

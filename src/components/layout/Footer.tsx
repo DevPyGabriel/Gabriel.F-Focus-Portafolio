@@ -57,7 +57,9 @@ export function Footer() {
                     className="group flex h-11 items-center text-[16px] leading-[1.2] transition-colors hover:text-focus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus xl:text-[24px]"
                   >
                     <FooterLinkText>
-                      {link.label.charAt(0) + link.label.slice(1).toLowerCase()}
+                      {link.label === 'FAQ'
+                        ? 'FAQ'
+                        : link.label.charAt(0) + link.label.slice(1).toLowerCase()}
                     </FooterLinkText>
                   </a>
                 ))}

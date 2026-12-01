@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useLenis } from 'lenis/react'
 import { X } from 'lucide-react'
-import { AssetIcon } from '@/components/ui/AssetIcon'
 import { MenuLink } from '@/components/ui/MenuLink'
 import { channels } from '@/data/channels'
 import { navLinks } from '@/data/navigation'
@@ -9,6 +8,16 @@ import { profile } from '@/data/profile'
 import { gsap, useGSAP } from '@/lib/gsap'
 
 const socialChannels = [...channels].reverse()
+const menuIconStyle: CSSProperties = {
+  WebkitMaskImage: 'url("/assets/menu.svg")',
+  maskImage: 'url("/assets/menu.svg")',
+  WebkitMaskSize: 'contain',
+  maskSize: 'contain',
+  WebkitMaskRepeat: 'no-repeat',
+  maskRepeat: 'no-repeat',
+  WebkitMaskPosition: 'center',
+  maskPosition: 'center',
+}
 
 function MenuButtonLabel({ label }: { label: string }) {
   return (
@@ -171,13 +180,13 @@ export function Header() {
     <>
       <header
         aria-hidden={isOpen}
-        className="fixed left-1/2 top-4 z-50 max-w-sm sm:max-w-2xl w-[calc(100%-2rem)] -translate-x-1/2 bg-black text-white"
+        className="fixed left-1/2 top-0 z-50 w-[calc(100%-1rem)] max-w-64 -translate-x-1/2 rounded-b-xl bg-black text-focus"
       >
-        <div className="flex items-center justify-between px-4 py-4 sm:px-6 sm:py-4">
+        <div className="flex min-h-14 items-center justify-between px-3 sm:px-5">
           <a
             href="#top"
             tabIndex={isOpen ? -1 : 0}
-            className="font-display text-2xl font-semibold leading-none tracking-label focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="font-display text-xl font-semibold leading-none tracking-label focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
           >
             {profile.brand}
           </a>
@@ -190,12 +199,13 @@ export function Header() {
             aria-expanded={isOpen}
             tabIndex={isOpen ? -1 : 0}
             onClick={() => setIsOpen(true)}
-            className="group flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="group flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-focus transition-colors duration-300 hover:bg-focus/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <MenuButtonLabel label="MENU" />
-            <AssetIcon
-              src="/assets/menu.svg"
-              className="size-6 brightness-0 invert transition-transform duration-300"
+            <span
+              aria-hidden="true"
+              className="size-5 shrink-0 bg-current transition-transform duration-300 group-hover:scale-105"
+              style={menuIconStyle}
             />
           </button>
         </div>
