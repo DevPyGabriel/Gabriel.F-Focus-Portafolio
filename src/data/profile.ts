@@ -7,7 +7,7 @@ export const profile = {
     'Hola Gabriel, vi tu portafolio y me gustaría conversar sobre un proyecto web. ¿Podemos hablar?',
   github: 'https://github.com/DevPyGabriel',
   linkedin: 'https://www.linkedin.com/in/gabriel-co-fernandez',
-  cv: '/focus-cv.pdf',
+  cv: '/assets/CV_Gabriel_Fernandez.pdf',
 } as const
 
 const whatsappPhone = profile.whatsapp.replace(/\D/g, '')
