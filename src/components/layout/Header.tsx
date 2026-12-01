@@ -166,7 +166,7 @@ export function Header() {
         aria-hidden={isOpen}
         className="fixed left-1/2 top-0 z-50 w-[calc(100%-1rem)] max-w-64 -translate-x-1/2 pt-4"
       >
-        <div className="flex min-h-12 items-center justify-between px-3 sm:px-5 bg-black text-focus rounded-full">
+        <div className="flex min-h-12 items-center justify-between px-5 bg-black text-focus rounded-full">
           <a
             href="#top"
             tabIndex={isOpen ? -1 : 0}
@@ -183,7 +183,7 @@ export function Header() {
             aria-expanded={isOpen}
             tabIndex={isOpen ? -1 : 0}
             onClick={() => setIsOpen(true)}
-            className="group flex min-h-11 items-center gap-2 px-2.5 text-focus transition-colors duration-300  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="group flex min-h-11 items-center gap-2 text-focus transition-colors duration-300  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <span
               aria-hidden="true"
