@@ -15,7 +15,7 @@ type HeadingRevealOptions = {
  * `autoSplit` recalcula las líneas al cambiar el ancho o cargar fuentes.
  */
 export function useHeadingReveal<T extends HTMLElement = HTMLHeadingElement>({
-  start = 'top 83%',
+  start = 'top 90%',
   duration = 0.95,
   stagger = 0.085,
   delay = 0,
@@ -41,7 +41,7 @@ export function useHeadingReveal<T extends HTMLElement = HTMLHeadingElement>({
           })
 
           return gsap.from(self.lines, {
-            yPercent: 110,
+            yPercent: 100,
             duration,
             stagger,
             delay,
